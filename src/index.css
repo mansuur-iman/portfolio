@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+[hidden] { display: none !important; }
+@keyframes dashFlow { to { stroke-dashoffset: -28; } }
+@keyframes floatArrow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+.animate-dash-flow { stroke-dasharray: 7 7; animation: dashFlow 1.6s linear infinite; }
+.animate-float-arrow { animation: floatArrow 2.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-dash-flow, .animate-float-arrow { animation: none; }
+  html { scroll-behavior: auto; }
+}
